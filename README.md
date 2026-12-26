@@ -7,6 +7,7 @@ A minimalist configuration for **Neovim 0.13+ on Arch Linux**. It uses Neovim’
 - **Autosave** writes modified files after Normal-mode edits, when leaving Insert mode or switching buffers, and when Neovim loses focus.
 - **Formatting** runs on `:w` (500 ms timeout) or with `<Space>F`. Autosave skips formatting. Conform falls back to LSP when no formatter is available.
 - **Native LSP completion** triggers automatically on server-defined characters or manually with `<C-Space>`.
+- **Linting** uses Neovim’s built-in LSP client. Inline diagnostics show their source when multiple tools report issues in the same buffer.
 - **Search** with mini.pick covers files (`<Space>ff`), live grep (`<Space>fg`), buffers (`<Space>fb`) and help (`<Space>fh`).
 - **Tree-sitter** provides syntax highlighting and code folding.
 - **Persistent undo** keeps edit history across sessions.
@@ -37,18 +38,18 @@ Install only the language servers and formatters you need.
 
 ```sh
 sudo pacman -S --needed lua-language-server stylua pyright ruff go gopls clang \
-  bash-language-server shfmt typescript typescript-language-server prettier \
+  bash-language-server shellcheck shfmt typescript typescript-language-server prettier \
   vscode-html-languageserver vscode-css-languageserver vscode-json-languageserver \
   yaml-language-server tombi marksman
 ```
 
-| File types | Language server | Formatter |
+| File types | Language servers and linting | Formatter |
 | --- | --- | --- |
 | Lua | lua-language-server | stylua |
-| Python | pyright-langserver | ruff (sort imports, then format) |
-| Go, go.mod, go.work | gopls | gofmt (Go source only) |
-| C, C++, Objective-C, Objective-C++, CUDA | clangd | clang-format |
-| sh, Bash | bash-language-server | shfmt |
+| Python | pyright-langserver (type checking), `ruff server` (linting) | ruff (sort imports, then format) |
+| Go, go.mod, go.work | gopls with Staticcheck | gofmt (Go source only) |
+| C, C++, Objective-C, Objective-C++, CUDA | clangd with clang-tidy | clang-format |
+| sh, Bash | bash-language-server with ShellCheck | shfmt |
 | JavaScript, JSX, TypeScript, TSX | typescript-language-server | prettier |
 | HTML | vscode-html-language-server | prettier |
 | CSS, SCSS, Less | vscode-css-language-server | prettier |

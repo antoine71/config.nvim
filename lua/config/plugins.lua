@@ -1,11 +1,11 @@
 vim.pack.add({
-  "https://github.com/sainnhe/gruvbox-material",
-  {
-    src = "https://github.com/nvim-treesitter/nvim-treesitter",
-    version = "main"
-  },
-  "https://github.com/nvim-mini/mini.pick",
-  "https://github.com/stevearc/conform.nvim",
+	"https://github.com/sainnhe/gruvbox-material",
+	{
+		src = "https://github.com/nvim-treesitter/nvim-treesitter",
+		version = "main",
+	},
+	"https://github.com/nvim-mini/mini.pick",
+	"https://github.com/stevearc/conform.nvim",
 })
 
 -- Gruvbox Material configuration

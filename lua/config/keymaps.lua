@@ -17,7 +17,6 @@ vim.keymap.set("n", "<leader>v", vim.cmd.vnew, {
 	desc = "Open new window vertically with empty buffer",
 })
 
-
 -- Yank diagnostic
 vim.keymap.set("n", "<leader>yd", function()
 	local diagnostics = vim.diagnostic.get(0, {

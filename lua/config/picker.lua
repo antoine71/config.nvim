@@ -3,19 +3,19 @@ local pick = require("mini.pick")
 pick.setup({})
 
 vim.keymap.set("n", "<leader>ff", pick.builtin.files, {
-  desc = "Find files"
+	desc = "Find files",
 })
 vim.keymap.set("n", "<leader>fg", pick.builtin.grep_live, {
-  desc = "Live grep"
+	desc = "Live grep",
 })
 vim.keymap.set("n", "<leader>fb", pick.builtin.buffers, {
-  desc = "Find buffers"
+	desc = "Find buffers",
 })
 vim.keymap.set("n", "<leader>fh", pick.builtin.help, {
-  desc = "Find help"
+	desc = "Find help",
 })
 vim.keymap.set("n", "<leader>fw", function()
-  pick.builtin.grep({
-    pattern = vim.fn.expand("<cword>"),
-  })
+	pick.builtin.grep({
+		pattern = vim.fn.expand("<cword>"),
+	})
 end, { desc = "Find current word" })
