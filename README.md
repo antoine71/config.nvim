@@ -1,6 +1,6 @@
 # Neovim Configuration
 
-A minimalist configuration for **Neovim 0.12+ on Arch Linux**. It uses Neovim’s built-in features wherever possible, including LSP, completion and diagnostics. Neovim’s native package manager, `vim.pack`, manages Gruvbox Material, conform.nvim, nvim-treesitter and six mini.nvim modules (pick, extra, diff, git, icons and statusline).
+A minimalist configuration for **Neovim 0.12+ on Arch Linux**. It uses Neovim’s built-in features wherever possible, including LSP, completion and diagnostics. Neovim’s native package manager, `vim.pack`, manages Gruvbox Material, conform.nvim, nvim-treesitter and eight mini.nvim modules (pick, extra, diff, git, icons, statusline, pairs and surround).
 
 ## Features
 
@@ -9,6 +9,7 @@ A minimalist configuration for **Neovim 0.12+ on Arch Linux**. It uses Neovim’
 - **Whitespace markers** highlight tabs (`»`), trailing spaces (`·`) and non-breaking spaces (`␣`).
 - **Autosave** writes modified files after Normal-mode edits, when leaving Insert mode or switching buffers, and when Neovim loses focus.
 - **Formatting** runs on `:w` (500 ms timeout) or with `<Space>F`. Autosave skips formatting. Conform falls back to LSP when no formatter is available.
+- **Automatic pairs** with mini.pairs close brackets and quotes as you type. Use mini.surround to [add, replace or remove surrounds](manual.md#surrounds) around existing text.
 - **Native LSP completion** triggers automatically on server-defined characters or manually with `<C-Space>`.
 - **Linting** uses Neovim’s built-in LSP client. Inline diagnostics show their source when multiple tools report issues in the same buffer.
 - **Search** with mini.pick covers files (`<Space>ff`), live grep (`<Space>fg`), the word under the cursor (`<Space>fw`), buffers (`<Space>fb`) and help (`<Space>fh`). Open the mini.extra file explorer with `<Space>e`.

@@ -1,6 +1,6 @@
 # Neovim cheat sheet
 
-[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 Shortcuts work in **Normal mode** unless otherwise noted.
 For `Ctrl+w s`, press `Ctrl+w`, release both keys, then press `s`.
@@ -111,10 +111,37 @@ then press `Esc`. Press `.` to repeat the change or `n` to skip a match.
 | Accept the suggestion | `Ctrl+y` |
 | Cancel completion | `Ctrl+e` |
 
+### Automatic pairs
+
+In Insert mode, type `(` to insert `()` with the cursor between the parentheses.
+Type `)` to move past the closing parenthesis or press `Backspace` inside
+the empty pair to remove both characters. mini.pairs also handles square
+brackets, braces, quotes and backticks.
+
 ### Spelling
 
 For spelling suggestions, press `z=` in Normal mode
 or `Ctrl+x Ctrl+s` in Insert mode.
+
+## Surrounds
+
+Use mini.surround to add (`sa`), replace (`sr`) or delete (`sd`) the delimiters
+around existing text. Place the cursor on `name` for these examples.
+
+| Action | Shortcut | Before | After |
+| --- | --- | --- | --- |
+| Quote the current word | `saiw"` | `name` | `"name"` |
+| Switch to single quotes | `sr"'` | `"name"` | `'name'` |
+| Remove the quotes | `sd'` | `'name'` | `name` |
+| Wrap the word in a function call | `saiwf`, then type `print` and press `Enter` | `name` | `print(name)` |
+| Remove the call and keep its argument | `sdf` | `print(name)` | `name` |
+
+In `saiw"`, `iw` selects the word under the cursor. In Visual mode, the
+selection takes its place. For example, select `a + b` in `a + b * c` and
+press `sa)` to get `(a + b) * c`.
+
+Use an opening delimiter to add spaces inside the pair (`sa(` gives `( a + b )`)
+or a closing delimiter to omit them (`sa)` gives `(a + b)`).
 
 ## LSP and diagnostics
 
