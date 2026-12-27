@@ -1,6 +1,6 @@
 # Neovim cheat sheet
 
-[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Incremental selection](#incremental-selection) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 Shortcuts work in **Normal mode** unless otherwise noted.
 For `Ctrl+w s`, press `Ctrl+w`, release both keys, then press `s`.
@@ -122,6 +122,32 @@ brackets, braces, quotes and backticks.
 
 For spelling suggestions, press `z=` in Normal mode
 or `Ctrl+x Ctrl+s` in Insert mode.
+
+## Incremental selection
+
+Press `v` to enter Visual mode, then use `an` and `in` to adjust the selection
+one syntax node at a time.
+
+| Action | Visual mode |
+| --- | --- |
+| Expand to the parent node | `an` |
+| Shrink to the previously selected child, or the first child if there is no history | `in` |
+| Expand or shrink by two levels | `2an` / `2in` |
+| Select the previous or next node | `[n` / `]n` |
+| Extend the selection to include the previous or next node | `[N` / `]N` |
+
+For example, place the cursor on the `a` in the Lua call `print(value)`.
+Press `van` to select `value`, then `an` to select `(value)` and `an` again
+to select `print(value)`. Press `in` to return to `(value)`.
+
+In `print(value, other)`, select `value` with `van`, then press `]n` to select
+`other`. Press `[n` to return to `value`.
+From `value`, press `]N` to select `value, other`. Starting from `other`,
+press `[N` to select the same range.
+
+Neovim uses Tree-sitter when a parser is available. Otherwise, it asks
+the language server for selection ranges if supported.
+See `:help v_an`, `:help v_in`, `:help v_[n`, `:help v_]n`, `:help v_[N` and `:help v_]N`.
 
 ## Surrounds
 
