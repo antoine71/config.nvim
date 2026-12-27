@@ -1,16 +1,17 @@
 # Neovim Configuration
 
-A minimalist configuration for **Neovim 0.12+ on Arch Linux**. It uses Neovim’s built-in features wherever possible, including LSP, completion and diagnostics. Neovim’s native package manager, `vim.pack`, manages just four plugins: Gruvbox Material, mini.pick, conform.nvim and nvim-treesitter.
+A minimalist configuration for **Neovim 0.12+ on Arch Linux**. It uses Neovim’s built-in features wherever possible, including LSP, completion and diagnostics. Neovim’s native package manager, `vim.pack`, manages Gruvbox Material, conform.nvim, nvim-treesitter and six mini.nvim modules (pick, extra, diff, git, icons and statusline).
 
 ## Features
 
-- **Global statusline** shows the current mode, file path, modified flag, error and warning counts, file type, cursor position and progress through the file.
+- **Global statusline** uses mini.statusline to show the current mode, Git branch, change counts, diagnostics, file information and cursor position as space allows.
+- **Git integration** marks changed lines in the sign column. Toggle the diff overlay with `<Space>gd` or browse unstaged changes across the repository with `<Space>gh`. See the [Git shortcuts](manual.md#git) to stage or reset changes.
 - **Whitespace markers** highlight tabs (`»`), trailing spaces (`·`) and non-breaking spaces (`␣`).
 - **Autosave** writes modified files after Normal-mode edits, when leaving Insert mode or switching buffers, and when Neovim loses focus.
 - **Formatting** runs on `:w` (500 ms timeout) or with `<Space>F`. Autosave skips formatting. Conform falls back to LSP when no formatter is available.
 - **Native LSP completion** triggers automatically on server-defined characters or manually with `<C-Space>`.
 - **Linting** uses Neovim’s built-in LSP client. Inline diagnostics show their source when multiple tools report issues in the same buffer.
-- **Search** with mini.pick covers files (`<Space>ff`), live grep (`<Space>fg`), buffers (`<Space>fb`) and help (`<Space>fh`).
+- **Search** with mini.pick covers files (`<Space>ff`), live grep (`<Space>fg`), the word under the cursor (`<Space>fw`), buffers (`<Space>fb`) and help (`<Space>fh`). Open the mini.extra file explorer with `<Space>e`.
 - **Tree-sitter** provides syntax highlighting and code folding.
 - **Persistent undo** keeps edit history across sessions.
 - **Prose editing** enables soft wrapping and French and English spell checking for Markdown and plain text.
@@ -26,7 +27,7 @@ git clone https://github.com/antoine71/config.nvim.git ~/.config/nvim
 nvim
 ```
 
-For diagnostic icons in the sign column, select a Nerd Font in your terminal settings.
+For diagnostic and file icons, select a Nerd Font in your terminal settings.
 
 Accept the `vim.pack` prompt on first launch, then install the Tree-sitter parsers for highlighting and folding.
 

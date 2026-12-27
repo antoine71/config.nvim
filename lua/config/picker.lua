@@ -19,3 +19,15 @@ vim.keymap.set("n", "<leader>fw", function()
     pattern = vim.fn.expand("<cword>"),
   })
 end, { desc = "Find current word" })
+
+
+local extra = require("mini.extra")
+
+extra.setup({})
+
+vim.keymap.set("n", "<leader>gh", extra.pickers.git_hunks, {
+  desc = "Find git hunks"
+})
+vim.keymap.set("n", "<leader>e", extra.pickers.explorer, {
+  desc = "File explorer"
+})

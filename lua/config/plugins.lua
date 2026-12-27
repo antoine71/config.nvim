@@ -5,6 +5,11 @@ vim.pack.add({
     version = "main",
   },
   "https://github.com/nvim-mini/mini.pick",
+  "https://github.com/nvim-mini/mini.extra",
+  "https://github.com/nvim-mini/mini.diff",
+  "https://github.com/nvim-mini/mini.icons",
+  "https://github.com/nvim-mini/mini-git",
+  "https://github.com/nvim-mini/mini.statusline",
   "https://github.com/stevearc/conform.nvim",
 })
 

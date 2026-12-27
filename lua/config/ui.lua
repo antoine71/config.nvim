@@ -65,5 +65,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.api.nvim_set_hl(0, "FloatBorder", {
       fg = "#928374",
     })
+    vim.api.nvim_set_hl(0, "MiniDiffSignAdd", { link = "Green" })
+    vim.api.nvim_set_hl(0, "MiniDiffSignChange", { link = "Orange" })
+    vim.api.nvim_set_hl(0, "MiniDiffSignDelete", { link = "Red" })
   end,
 })

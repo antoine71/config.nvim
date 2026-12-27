@@ -1,6 +1,6 @@
 # Neovim cheat sheet
 
-[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [LSP and diagnostics](#lsp-and-diagnostics) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 Shortcuts work in **Normal mode** unless otherwise noted.
 For `Ctrl+w s`, press `Ctrl+w`, release both keys, then press `s`.
@@ -48,6 +48,17 @@ For example, `5 Ctrl+w +` adds five lines.
 | Close or open all folds | `zM` / `zR` |
 
 ## Navigation
+
+### Files and search
+
+| Action | Command |
+| --- | --- |
+| Open the file explorer | `<leader>e` (custom) |
+| Find files | `<leader>ff` (custom) |
+| Search file contents as you type | `<leader>fg` (custom) |
+| Search for the word under the cursor | `<leader>fw` (custom) |
+| Find an open buffer | `<leader>fb` (custom) |
+| Search help tags | `<leader>fh` (custom) |
 
 ### History and result lists
 
@@ -132,6 +143,23 @@ See `:help lsp` for the full documentation.
 | Go to the first or last diagnostic | `[D` / `]D` |
 | Show diagnostics in a floating window | `Ctrl+w d` or `<leader>d` (custom) |
 | Copy diagnostics for the current line to the clipboard | `<leader>yd` (custom) |
+
+## Git
+
+mini.diff compares the current buffer with the Git index. A **hunk** is a block of changed lines.
+Staging updates the index. Resetting discards unstaged edits in the buffer and restores the indexed version.
+
+| Action | Command |
+| --- | --- |
+| Toggle the diff overlay in the current buffer | `<leader>gd` (custom) |
+| Browse unstaged hunks across the repository | `<leader>gh` (custom) |
+| Jump to the previous or next hunk in the buffer | `[h` / `]h` |
+| Jump to the first or last hunk in the buffer | `[H` / `]H` |
+| Stage or reset the hunk under the cursor | `ghgh` / `gHgh` |
+| Stage or reset the current line | `gh_` / `gH_` |
+| Stage or reset a selection in Visual mode | `gh` / `gH` |
+
+Use `gh` as a text object after an operator. For example, `ygh` copies the current hunk.
 
 ## Configuration
 
