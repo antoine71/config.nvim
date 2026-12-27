@@ -1,6 +1,7 @@
 return {
-  cmd = { "pyright-langserver", "--stdio" },
+  cmd = { "basedpyright-langserver", "--stdio" },
   filetypes = { "python" },
+  settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } },
   root_markers = {
     "pyproject.toml",
     "pyrightconfig.json",

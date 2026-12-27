@@ -43,16 +43,17 @@ Run `:TSUpdate` after updating nvim-treesitter.
 Install only the language servers and formatters you need.
 
 ```sh
-sudo pacman -S --needed lua-language-server stylua pyright ruff go gopls clang \
+sudo pacman -S --needed lua-language-server stylua uv ruff go gopls clang \
   bash-language-server shellcheck shfmt typescript typescript-language-server prettier \
   vscode-html-languageserver vscode-css-languageserver vscode-json-languageserver \
   yaml-language-server tombi marksman
+uv tool install basedpyright
 ```
 
 | File types | Language servers and linting | Formatter |
 | --- | --- | --- |
 | Lua | lua-language-server | stylua |
-| Python | pyright-langserver (type checking), `ruff server` (linting) | ruff (sort imports, then format) |
+| Python | basedpyright-langserver (type checking), `ruff server` (linting) | ruff (sort imports, then format) |
 | Go, go.mod, go.work | gopls with Staticcheck | gofmt (Go source only) |
 | C, C++, Objective-C, Objective-C++, CUDA | clangd with clang-tidy | clang-format |
 | sh, Bash | bash-language-server with ShellCheck | shfmt |

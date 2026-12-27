@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- Enable language servers
 vim.lsp.enable({
   "gopls",
-  "pyright",
+  "basedpyright",
   "ruff",
   "lua_ls",
   "clangd",
@@ -37,4 +37,14 @@ vim.lsp.enable({
   "tombi",
   "bashls",
   "marksman",
+})
+
+vim.lsp.config("ruff", {
+    init_options = {
+        settings = {
+            lint = {
+                select = { "E", "W" },
+            },
+        },
+    },
 })
