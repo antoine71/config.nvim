@@ -1,9 +1,7 @@
--- Display
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.cursorline = true
-vim.opt.signcolumn = "yes"
+-- Cursor position
 vim.opt.scrolloff = 8
+
+-- Lines wrap
 vim.opt.wrap = false
 
 -- Indentation
@@ -40,6 +38,6 @@ vim.opt.wildignore:append("*/.git/*,*/node_modules/*,*/__pycache__/*,*.o,*.pyc")
 
 -- External grep
 if vim.fn.executable("rg") == 1 then
-	vim.opt.grepprg = "rg --vimgrep --smart-case"
-	vim.opt.grepformat = "%f:%l:%c:%m"
+  vim.opt.grepprg = "rg --vimgrep --smart-case"
+  vim.opt.grepformat = "%f:%l:%c:%m"
 end

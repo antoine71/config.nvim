@@ -1,0 +1,21 @@
+{
+  "plugins": {
+    "conform.nvim": {
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
+      "src": "https://github.com/stevearc/conform.nvim"
+    },
+    "gruvbox-material": {
+      "rev": "831b471aa32642bbe0ee746bb972759176ef9383",
+      "src": "https://github.com/sainnhe/gruvbox-material"
+    },
+    "mini.pick": {
+      "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
+      "src": "https://github.com/nvim-mini/mini.pick"
+    },
+    "nvim-treesitter": {
+      "rev": "e5761b293d91875585ff3d96b60fb9d7d778d30a",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
+    }
+  }
+}

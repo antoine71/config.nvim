@@ -1,9 +1,11 @@
 # Neovim Configuration
 
-A minimalist configuration for **Neovim 0.13+ on Arch Linux**. It uses Neovim’s built-in features wherever possible, including LSP, completion and diagnostics. Neovim’s native package manager, `vim.pack`, manages just four plugins: Gruvbox Material, mini.pick, conform.nvim and nvim-treesitter.
+A minimalist configuration for **Neovim 0.12+ on Arch Linux**. It uses Neovim’s built-in features wherever possible, including LSP, completion and diagnostics. Neovim’s native package manager, `vim.pack`, manages just four plugins: Gruvbox Material, mini.pick, conform.nvim and nvim-treesitter.
 
 ## Features
 
+- **Global statusline** shows the current mode, file path, modified flag, error and warning counts, file type, cursor position and progress through the file.
+- **Whitespace markers** highlight tabs (`»`), trailing spaces (`·`) and non-breaking spaces (`␣`).
 - **Autosave** writes modified files after Normal-mode edits, when leaving Insert mode or switching buffers, and when Neovim loses focus.
 - **Formatting** runs on `:w` (500 ms timeout) or with `<Space>F`. Autosave skips formatting. Conform falls back to LSP when no formatter is available.
 - **Native LSP completion** triggers automatically on server-defined characters or manually with `<C-Space>`.
@@ -23,6 +25,8 @@ sudo pacman -S --needed wl-clipboard  # X11: use xclip instead
 git clone https://github.com/antoine71/config.nvim.git ~/.config/nvim
 nvim
 ```
+
+For diagnostic icons in the sign column, select a Nerd Font in your terminal settings.
 
 Accept the `vim.pack` prompt on first launch, then install the Tree-sitter parsers for highlighting and folding.
 
