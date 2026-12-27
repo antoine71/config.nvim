@@ -14,5 +14,5 @@ diff.setup({
 })
 
 vim.keymap.set("n", "<leader>gd", MiniDiff.toggle_overlay, {
-  desc = "Toggle diff overlay"
+  desc = "Toggle diff overlay",
 })

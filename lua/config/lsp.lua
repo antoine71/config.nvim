@@ -40,11 +40,11 @@ vim.lsp.enable({
 })
 
 vim.lsp.config("ruff", {
-    init_options = {
-        settings = {
-            lint = {
-                select = { "E", "W" },
-            },
-        },
+  init_options = {
+    settings = {
+      lint = {
+        select = { "E", "W" },
+      },
     },
+  },
 })

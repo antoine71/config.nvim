@@ -6,12 +6,15 @@ Shortcuts work in **Normal mode** unless otherwise noted.
 For `Ctrl+w s`, press `Ctrl+w`, release both keys, then press `s`.
 In this configuration, **`<leader>` is the spacebar**.
 
+Pause for 500 ms after a prefix to see the available shortcuts in mini.clue.
+Try `<leader>` or `g` in Normal or Visual mode, `[`, `]` or `Ctrl+w` in Normal mode, or `Ctrl+x` in Insert mode.
+
 ## Buffers and windows
 
 A **buffer** holds text in memory. A **window** displays a buffer.
 A **tab page** groups one or more windows.
 
-### Switching buffers
+### Managing buffers
 
 | Action | Command |
 | --- | --- |
@@ -20,6 +23,9 @@ A **tab page** groups one or more windows.
 | Switch to the previous or next buffer | `[b` / `]b` |
 | Switch to the first or last buffer | `[B` / `]B` |
 | Create an empty buffer in the current window | `<leader>n` (custom) |
+
+Delete a buffer with mini.bufremove to keep your window layout intact.
+Use `<leader>bd` for the current buffer or `<leader>bD` to discard unsaved changes without prompting.
 
 ### Managing windows
 
@@ -53,12 +59,15 @@ For example, `5 Ctrl+w +` adds five lines.
 
 | Action | Command |
 | --- | --- |
-| Open the file explorer | `<leader>e` (custom) |
+| Open mini.files with the current file selected | `<leader>e` (custom) |
+| Open mini.files in the working directory | `<leader>E` (custom) |
 | Find files | `<leader>ff` (custom) |
 | Search file contents as you type | `<leader>fg` (custom) |
 | Search for the word under the cursor | `<leader>fw` (custom) |
 | Find an open buffer | `<leader>fb` (custom) |
 | Search help tags | `<leader>fh` (custom) |
+
+In mini.files, use `j` and `k` to select an entry, `l` to open it, `h` to go up a directory and `q` to close the explorer.
 
 ### History and result lists
 
@@ -117,6 +126,11 @@ In Insert mode, type `(` to insert `()` with the cursor between the parentheses.
 Type `)` to move past the closing parenthesis or press `Backspace` inside
 the empty pair to remove both characters. mini.pairs also handles square
 brackets, braces, quotes and backticks.
+
+### Splitting and joining arguments
+
+Place the cursor inside `draw(x, y, color)` and press `gS` to put each argument on its own line.
+Press `gS` again inside the parentheses to join the arguments. mini.splitjoin also works with square brackets and braces.
 
 ### Spelling
 

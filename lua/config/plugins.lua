@@ -12,6 +12,10 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.statusline",
   "https://github.com/nvim-mini/mini.surround",
   "https://github.com/nvim-mini/mini.pairs",
+  "https://github.com/nvim-mini/mini.clue",
+  "https://github.com/nvim-mini/mini.bufremove",
+  "https://github.com/nvim-mini/mini.files",
+  "https://github.com/nvim-mini/mini.splitjoin",
   "https://github.com/stevearc/conform.nvim",
 })
 
