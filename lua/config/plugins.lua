@@ -17,6 +17,15 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.files",
   "https://github.com/nvim-mini/mini.splitjoin",
   "https://github.com/stevearc/conform.nvim",
+  "https://github.com/mfussenegger/nvim-dap",
+  "https://github.com/mfussenegger/nvim-dap-python",
+  "https://github.com/leoluz/nvim-dap-go",
+  "https://github.com/julianolf/nvim-dap-lldb",
+  {
+    src = "https://github.com/igorlfs/nvim-dap-view",
+    version = vim.version.range("1.*"),
+  },
+  "https://github.com/theHamsta/nvim-dap-virtual-text",
 })
 
 -- Gruvbox Material configuration

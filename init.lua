@@ -18,3 +18,5 @@ require("config.git")
 require("config.clue")
 require("config.bufremove")
 require("config.files")
+
+require("plugins.dap")

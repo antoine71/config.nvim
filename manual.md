@@ -1,6 +1,6 @@
 # Neovim cheat sheet
 
-[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Multicursor editing](#multicursor-editing) · [Incremental selection](#incremental-selection) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Multicursor editing](#multicursor-editing) · [Incremental selection](#incremental-selection) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Debugging](#debugging) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 Shortcuts work in **Normal mode** unless otherwise noted.
 For `Ctrl+w s`, press `Ctrl+w`, release both keys, then press `s`.
@@ -247,6 +247,26 @@ See `:help lsp` for the full documentation.
 | Show diagnostics in a floating window | `Ctrl+w d` |
 | Copy diagnostics for the current line to the clipboard | `<leader>yd` (custom) |
 
+## Debugging
+
+[Install the debugger for your language](README.md#debugging), then open a source file.
+Press `<leader>db` on an executable line, press `<leader>dc` and choose a launch configuration if prompted.
+The debugger panel opens below the editor with **Scopes** selected. When execution pauses, `▶` marks the current line and variable values appear inline.
+
+| Action | Shortcut |
+| --- | --- |
+| Toggle a breakpoint (`●`) on the current line | `<leader>db` (custom) |
+| Start debugging or continue to the next breakpoint | `<leader>dc` (custom) |
+| Step over the current line | `<leader>dn` (custom) |
+| Step into a function | `<leader>di` (custom) |
+| Step out of the current function | `<leader>do` (custom) |
+| Inspect the value under the cursor | `<leader>dh` (custom) |
+| Toggle the debugger panel | `<leader>dv` (custom) |
+| Toggle the debugger REPL | `<leader>dr` (custom) |
+| Terminate the session | `<leader>dt` (custom) |
+| Debug the nearest Go test (requires the Go Tree-sitter parser) | `<leader>dT` (custom) |
+| Debug the last Go test again | `<leader>dl` (custom) |
+
 ## Git
 
 mini.diff compares the current buffer with the Git index. A **hunk** is a block of changed lines.
@@ -299,6 +319,7 @@ Replace `{name}` with the plugin name and `{language}` with the desired language
 | Message history | `:messages` |
 | Loaded scripts | `:scriptnames` |
 | LSP clients and configuration | `:checkhealth vim.lsp` |
+| Debug adapters | `:checkhealth dap` |
 | Conform formatters | `:ConformInfo` |
 | Neovim’s Tree-sitter integration | `:checkhealth vim.treesitter` |
 | nvim-treesitter plugin | `:checkhealth nvim-treesitter` |
