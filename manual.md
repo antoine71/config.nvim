@@ -1,6 +1,6 @@
 # Neovim cheat sheet
 
-[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Incremental selection](#incremental-selection) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+[Buffers and windows](#buffers-and-windows) · [Navigation](#navigation) · [Editing](#editing) · [Multicursor editing](#multicursor-editing) · [Incremental selection](#incremental-selection) · [Surrounds](#surrounds) · [LSP and diagnostics](#lsp-and-diagnostics) · [Git](#git) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 Shortcuts work in **Normal mode** unless otherwise noted.
 For `Ctrl+w s`, press `Ctrl+w`, release both keys, then press `s`.
@@ -66,8 +66,20 @@ For example, `5 Ctrl+w +` adds five lines.
 | Search for the word under the cursor | `<leader>fw` (custom) |
 | Find an open buffer | `<leader>fb` (custom) |
 | Search help tags | `<leader>fh` (custom) |
+| Search the quickfix list with mini.pick | `<leader>fq` (custom) |
+| Resume the last mini.pick session | `<leader>r` (custom) |
 
 In mini.files, use `j` and `k` to select an entry, `l` to open it, `h` to go up a directory and `q` to close the explorer.
+
+### Sending search results to the quickfix list
+
+Use these shortcuts while mini.pick is open.
+
+| Action | Shortcut |
+| --- | --- |
+| Mark all matching results | `Ctrl+a` |
+| Mark or unmark the current result | `Ctrl+x` |
+| Send marked results to the quickfix list | `Alt+Enter` |
 
 ### History and result lists
 
@@ -136,6 +148,30 @@ Press `gS` again inside the parentheses to join the arguments. mini.splitjoin al
 
 For spelling suggestions, press `z=` in Normal mode
 or `Ctrl+x Ctrl+s` in Insert mode.
+
+## Multicursor editing
+
+In Neovim 0.13, place the cursor on a word and press `zq*` to mark its occurrences.
+Press `gvc`, type the replacement, then press `Esc` and `Ctrl+l` to finish.
+
+| Action | Shortcut |
+| --- | --- |
+| Add or remove a cursor at the current position | `Q` |
+| Place a cursor on each occurrence of the current word | `zq*` |
+| Place a cursor on each match of the last search | `zqn` |
+| Place a cursor on each word from here to the end of the buffer | `zqw` |
+| Place a cursor on each selected line at the current column | `Q` in Visual mode |
+| Toggle synchronized movement (follow mode) | `q=` |
+| Jump to the next cursor | `]C` |
+| Jump to the previous cursor | `[C` |
+| Clear all multicursors in the current buffer | `Ctrl+l` |
+| Restore the previous multicursors and primary cursor position | `gQ` |
+| Add or remove a cursor at the click position | `Ctrl+left click` |
+
+To limit `zq*`, `zqn` or `zqw` to part of the buffer, select it first.
+For example, `vipzqw` places a cursor on each word in the current paragraph.
+
+For more details, see `:help multicursor`.
 
 ## Incremental selection
 
@@ -208,7 +244,7 @@ See `:help lsp` for the full documentation.
 | --- | --- |
 | Go to the previous or next diagnostic | `[d` / `]d` |
 | Go to the first or last diagnostic | `[D` / `]D` |
-| Show diagnostics in a floating window | `Ctrl+w d` or `<leader>d` (custom) |
+| Show diagnostics in a floating window | `Ctrl+w d` |
 | Copy diagnostics for the current line to the clipboard | `<leader>yd` (custom) |
 
 ## Git

@@ -15,10 +15,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       desc = "Go to declaration",
     })
 
-    vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, {
-      buffer = event.buf,
-      desc = "Show diagnostic",
-    })
   end,
 })
 
